@@ -2,6 +2,14 @@
 
 言章（`yanxu-markdown`）是纯言序的 Markdown 解析与安全 HTML 渲染库，适合文档站、博客和评论预览。它不接受原始 HTML，所有普通文字、代码、属性都经过转义。
 
+## 安装
+
+使用言包添加到当前项目：
+
+```sh
+yanbao add 言章 --git https://github.com/yanxulang/yanxu-markdown.git --version '^0.1'
+```
+
 支持：
 
 - 一至六级标题、唯一 Unicode 锚点与目录；
