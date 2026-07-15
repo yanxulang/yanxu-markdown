@@ -1,0 +1,33 @@
+引「../src/言章.yx」为 言章；
+
+引「标准:测试」为 测试；
+
+测试.相等（言章.渲染内联（「<script>alert(1)</script>」），「&lt;script&gt;alert(1)&lt;/script&gt;」）；
+
+测试.断言（非 言章.是否安全链接（「javascript:alert(1)」），「脚本协议必须拒绝」）；
+
+测试.断言（非 言章.是否安全链接（「data:text/html,boom」），「数据协议必须拒绝」）；
+
+测试.断言（非 言章.是否安全链接（「路径	带控制」），「控制字符必须拒绝」）；
+
+测试.断言（言章.是否安全链接（「https://yanxu.dev/docs」），「HTTPS 应允许」）；
+
+测试.断言（言章.是否安全链接（「../guide/start」），「相对链接应允许」）；
+
+测试.相等（言章.渲染内联（「[文档](https://yanxu.dev)」），「<a href="https://yanxu.dev">文档</a>」）；
+
+测试.相等（言章.渲染内联（「[危险](javascript:alert(1))」），「[危险](javascript:alert(1))」）；
+
+测试.相等（言章.渲染HTML（「```html\n<b>不执行</b>\n```」），「<pre><code class="language-html">&lt;b&gt;不执行&lt;/b&gt;</code></pre>」）；
+
+测试.相等（言章.渲染HTML（「> 引用 **内容**」），「<blockquote>\n<p>引用 <strong>内容</strong></p>\n</blockquote>」）；
+
+令 已拒绝围栏：理 为 假；
+
+试 则
+    言章.解析（「```yanxu\n言「未闭合\」；」）；
+救 所误 则
+    置 已拒绝围栏 为 真；
+终
+
+测试.断言（已拒绝围栏，「未闭合围栏必须报错」）；
