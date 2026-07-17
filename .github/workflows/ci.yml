@@ -96,12 +96,28 @@ jobs:
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache"
 
+          cp 言序.lock "$RUNNER_TEMP/root-committed.lock"
+          cp examples/言序.lock "$RUNNER_TEMP/examples-committed.lock"
+          cp benchmarks/言序.lock "$RUNNER_TEMP/benchmarks-committed.lock"
+
           "$yanxu" 包 更新 .
           "$yanxu" 包 锁 --离线 .
           "$yanxu" 包 更新 examples
           "$yanxu" 包 锁 --离线 examples
           "$yanxu" 包 更新 benchmarks
           "$yanxu" 包 锁 --离线 benchmarks
+
+          compare_lock() {
+            committed="$1"
+            updated="$2"
+            name="$3"
+            sed '/^target = /d' "$committed" > "$RUNNER_TEMP/$name-committed.normalized"
+            sed '/^target = /d' "$updated" > "$RUNNER_TEMP/$name-updated.normalized"
+            cmp "$RUNNER_TEMP/$name-committed.normalized" "$RUNNER_TEMP/$name-updated.normalized"
+          }
+          compare_lock "$RUNNER_TEMP/root-committed.lock" 言序.lock root
+          compare_lock "$RUNNER_TEMP/examples-committed.lock" examples/言序.lock examples
+          compare_lock "$RUNNER_TEMP/benchmarks-committed.lock" benchmarks/言序.lock benchmarks
 
           "$yanxu" 试 tests --json > "$RUNNER_TEMP/tests.json"
           jq -e '.schema_version == 1 and .summary.total == 7 and .summary.passed == 7 and .summary.failed == 0 and .summary.timedOut == 0' \
