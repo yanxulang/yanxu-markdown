@@ -4,11 +4,11 @@
 
 ## 依赖与导入
 
-把版本范围更新为 `^1.0`，稳定标签固定为 `v1.0.0`：
+把版本范围更新为 `^1.0`，稳定标签固定为 `v1.0.1`：
 
 ```toml
 [依赖]
-言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.1", 版 = "^1.0" }
 ```
 
 最低言序版本为 1.1.12。重新生成锁文件并确认言页解析为 1.0.x：

@@ -32,7 +32,8 @@ jobs:
 
           for file in README.md LICENSE CHANGELOG.md COMPATIBILITY.md SECURITY.md CONTRIBUTING.md \
             docs/API.md docs/GUIDE.md docs/语法.md docs/ARCHITECTURE.md docs/MIGRATION.md \
-            docs/PERFORMANCE.md docs/SECURITY_MODEL.md docs/RELEASE_NOTES_1.0.0.md; do
+            docs/PERFORMANCE.md docs/SECURITY_MODEL.md docs/RELEASE_NOTES_1.0.0.md \
+            docs/RELEASE_NOTES_1.0.1.md; do
             test -s "$file"
           done
 
@@ -44,7 +45,7 @@ jobs:
 
           for manifest in 言序.toml examples/言序.toml benchmarks/言序.toml; do
             version="$(sed -n 's/^版本 = "\([^"]*\)"$/\1/p' "$manifest" | head -n 1)"
-            test "$version" = "1.0.0"
+            test "$version" = "1.0.1"
             grep -Fq '言序 = ">=1.1.12"' "$manifest"
             grep -Fq '许可 = "MIT"' "$manifest"
             grep -Fq '文件 = []' "$manifest"
@@ -57,7 +58,7 @@ jobs:
           done
 
           grep -Fq '名称 = "言章"' 言序.toml
-          grep -Fq '公 定 版本：文 为 「1.0.0」；' src/言章.yx
+          grep -Fq '公 定 版本：文 为 「1.0.1」；' src/言章.yx
           grep -Fq '言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v1.0.0", 版 = "^1.0" }' 言序.toml
           grep -Fq '言章 = { 路径 = "..", 版 = "^1.0" }' examples/言序.toml
           grep -Fq '言章 = { 路径 = "..", 版 = "^1.0" }' benchmarks/言序.toml
@@ -66,8 +67,8 @@ jobs:
           grep -Fq '引「包:言章」为 言章；' benchmarks/安全解析渲染性能.yx
           grep -Fq '"言页" = "言页@1.0.0#' 言序.lock
           grep -Fq 'revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"' 言序.lock
-          grep -Fq '"言章" = "言章@1.0.0#' examples/言序.lock
-          grep -Fq '"言章" = "言章@1.0.0#' benchmarks/言序.lock
+          grep -Fq '"言章" = "言章@1.0.1#' examples/言序.lock
+          grep -Fq '"言章" = "言章@1.0.1#' benchmarks/言序.lock
       - name: 格式、文档与机器 API
         shell: sh
         run: |
@@ -96,12 +97,28 @@ jobs:
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache"
 
+          cp 言序.lock "$RUNNER_TEMP/root-committed.lock"
+          cp examples/言序.lock "$RUNNER_TEMP/examples-committed.lock"
+          cp benchmarks/言序.lock "$RUNNER_TEMP/benchmarks-committed.lock"
+
           "$yanxu" 包 更新 .
           "$yanxu" 包 锁 --离线 .
           "$yanxu" 包 更新 examples
           "$yanxu" 包 锁 --离线 examples
           "$yanxu" 包 更新 benchmarks
           "$yanxu" 包 锁 --离线 benchmarks
+
+          compare_lock() {
+            committed="$1"
+            updated="$2"
+            name="$3"
+            sed '/^target = /d' "$committed" > "$RUNNER_TEMP/$name-committed.normalized"
+            sed '/^target = /d' "$updated" > "$RUNNER_TEMP/$name-updated.normalized"
+            cmp "$RUNNER_TEMP/$name-committed.normalized" "$RUNNER_TEMP/$name-updated.normalized"
+          }
+          compare_lock "$RUNNER_TEMP/root-committed.lock" 言序.lock root
+          compare_lock "$RUNNER_TEMP/examples-committed.lock" examples/言序.lock examples
+          compare_lock "$RUNNER_TEMP/benchmarks-committed.lock" benchmarks/言序.lock benchmarks
 
           "$yanxu" 试 tests --json > "$RUNNER_TEMP/tests.json"
           jq -e '.schema_version == 1 and .summary.total == 7 and .summary.passed == 7 and .summary.failed == 0 and .summary.timedOut == 0' \

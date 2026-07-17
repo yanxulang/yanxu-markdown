@@ -5,7 +5,7 @@
 
 言章（`yanxu-markdown`）是言序的安全 Markdown 解析、结构化节点、目录和 HTML 渲染库。它默认不接受原始 HTML，普通文字、代码、链接属性和标题锚点均通过言页的安全构造边界输出。
 
-当前稳定线为 `1.0.x`；本文档对应 `1.0.0`。
+当前稳定线为 `1.0.x`；本文档对应 `1.0.1`。
 
 ## 主要能力
 
@@ -33,7 +33,7 @@ yanbao add markdown --package 言章 --version "^1.0"
 
 ```toml
 [依赖]
-言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.1", 版 = "^1.0" }
 ```
 
 应用导入清单中的包名：
@@ -146,6 +146,7 @@ UDP绑定 = []
 - [迁移指南](docs/MIGRATION.md)
 - [性能与基准](docs/PERFORMANCE.md)
 - [安全模型](docs/SECURITY_MODEL.md)
+- [1.0.1 发布说明](docs/RELEASE_NOTES_1.0.1.md)
 - [1.0.0 发布说明](docs/RELEASE_NOTES_1.0.0.md)
 - [贡献指南](CONTRIBUTING.md)
 

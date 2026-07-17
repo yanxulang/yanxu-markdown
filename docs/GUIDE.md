@@ -6,7 +6,7 @@
 
 ```toml
 [依赖]
-言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.0", 版 = "^1.0" }
+言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.1", 版 = "^1.0" }
 ```
 
 随后串行生成并验证锁文件：
