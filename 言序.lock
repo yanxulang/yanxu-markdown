@@ -1,9 +1,25 @@
 lock_version = 2
-manifest_checksum = "6524c43d48146783a4fae65145e24be6579ff3d25efcbfb28e3075d67c20adb1"
-target = "x86_64-pc-windows-msvc"
-generator = "1.1.6"
-package = []
+manifest_checksum = "a27f516bde63ab325f92364995b234fd6b7a0e722d36669d74659c724e6be7d0"
+target = "aarch64-apple-darwin"
+generator = "1.1.12"
 
 [root_dependencies]
+"言页" = "言页@1.0.0#99332c12d990-c4335ec2dc93fb71"
 
 [root_dev_dependencies]
+
+[[package]]
+id = "言页@1.0.0#99332c12d990-c4335ec2dc93fb71"
+name = "言页"
+version = "1.0.0"
+source = "git:https://github.com/yanxulang/yanxu-html.git"
+revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"
+checksum = "c4335ec2dc93fb71617795c959a2a06c9b01e1c1734e0f3eee2ba141f5b07d4d"
+entry = "src/言序HTML.yx"
+target = "aarch64-apple-darwin"
+minimum_yanxu = ">=1.1.12"
+
+[package.dependencies]
+
+[package.exports]
+"默认" = "src/言序HTML.yx"
