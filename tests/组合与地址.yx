@@ -1,0 +1,19 @@
+引「../src/言章.yx」为 言章；
+
+引「标准:测试」为 测试；
+
+测试.相等（言章.渲染内联（「**粗体**、~~删除~~、`<代码>`」），「<strong>粗体</strong>、<del>删除</del>、<code>&lt;代码&gt;</code>」）；
+
+测试.相等（言章.渲染内联（「[<文档>](https://yanxu.dev/a?x=1&y=2)」），「<a href="https://yanxu.dev/a?x=1&amp;y=2">&lt;文档&gt;</a>」）；
+
+测试.相等（言章.渲染内联（「![封面](https://yanxu.dev/cover.png)」），「<img src="https://yanxu.dev/cover.png" alt="封面">」）；
+
+测试.相等（言章.渲染内联（「![危险](javascript:alert(1))」），「![危险](javascript:alert(1))」）；
+
+测试.相等（言章.渲染内联（「[邮件](mailto:user@example.test)」），「<a href="mailto:user@example.test">邮件</a>」）；
+
+测试.相等（言章.渲染内联（「[相对](./guide/start)」），「<a href="./guide/start">相对</a>」）；
+
+测试.相等（言章.渲染内联（「[协议相对](//cdn.example.test/a.png)」），「<a href="//cdn.example.test/a.png">协议相对</a>」）；
+
+测试.相等（言章.渲染HTML（「- <甲>\n- **乙**」），「<ul>\n<li>&lt;甲&gt;</li>\n<li><strong>乙</strong></li>\n</ul>」）；
