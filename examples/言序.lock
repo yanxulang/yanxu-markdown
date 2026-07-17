@@ -1,19 +1,19 @@
 lock_version = 2
-manifest_checksum = "3c9c7f61f1e95efd7d2e16231562238ddb44749b6ab699a15a02dec6e58ea617"
+manifest_checksum = "d419649199daab21a680824083c25dcd0827d39eacda074bf369aea3a5085c48"
 target = "aarch64-apple-darwin"
 generator = "1.1.12"
 
 [root_dependencies]
-"言章" = "言章@1.0.0#a5b4b144f221-a157c235e63386b0"
+"言章" = "言章@1.0.1#a5b4b144f221-31d0b1af6e78e64c"
 
 [root_dev_dependencies]
 
 [[package]]
-id = "言章@1.0.0#a5b4b144f221-a157c235e63386b0"
+id = "言章@1.0.1#a5b4b144f221-31d0b1af6e78e64c"
 name = "言章"
-version = "1.0.0"
+version = "1.0.1"
 source = "path:.."
-checksum = "a157c235e63386b08359c3a2497866653d66d889f056ee4c665db2d1ee3c3919"
+checksum = "31d0b1af6e78e64c825270ac0322feef0b37aedff48d7a1618b51d6d76ddb12a"
 entry = "src/言章.yx"
 target = "aarch64-apple-darwin"
 minimum_yanxu = ">=1.1.12"

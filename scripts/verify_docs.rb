@@ -21,6 +21,7 @@ required_files = %w[
   docs/PERFORMANCE.md
   docs/SECURITY_MODEL.md
   docs/RELEASE_NOTES_1.0.0.md
+  docs/RELEASE_NOTES_1.0.1.md
 ]
 
 missing_files = required_files.reject do |path|
