@@ -2,11 +2,11 @@
 
 ## 建立项目
 
-言章 1.0 要求言序 1.2.1 或更高兼容版本。把稳定标签和范围写入应用清单：
+言章 1.1 要求言序 1.2.1 或更高兼容版本。把稳定标签和范围写入应用清单：
 
 ```toml
 [依赖]
-言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.0.1", 版 = "^1.0" }
+言章 = { git = "https://github.com/yanxulang/yanxu-markdown.git", 修订 = "v1.1.0", 版 = "^1.0" }
 ```
 
 随后串行生成并验证锁文件：
