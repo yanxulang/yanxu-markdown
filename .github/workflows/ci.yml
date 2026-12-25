@@ -20,8 +20,8 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: 0e66486b4723ba96ed0ee67a43f301a03da062d0 # yanxu 1.1.12
-      - name: 构建言序 1.1.12
+          ref: v1.2.1
+      - name: 构建言序 1.2.1
         run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
       - name: 清单、版本、权限与项目结构
         shell: sh
@@ -37,16 +37,16 @@ jobs:
             test -s "$file"
           done
 
-          test "$(find src -type f -name '*.yx' | wc -l)" -eq 1
+          test "$(find src -type f -name '*.yx' | wc -l)" -eq 9
           test "$(find tests -type f -name '*.yx' | wc -l)" -eq 7
           test "$(find examples -type f -name '*.yx' | wc -l)" -eq 2
           test "$(find benchmarks -type f -name '*.yx' | wc -l)" -eq 1
-          test "$(find src tests examples benchmarks -type f -name '*.yx' | wc -l)" -eq 11
+          test "$(find src tests examples benchmarks -type f -name '*.yx' | wc -l)" -eq 19
 
           for manifest in 言序.toml examples/言序.toml benchmarks/言序.toml; do
             version="$(sed -n 's/^版本 = "\([^"]*\)"$/\1/p' "$manifest" | head -n 1)"
             test "$version" = "1.0.1"
-            grep -Fq '言序 = ">=1.1.12"' "$manifest"
+            grep -Fq '言序 = ">=1.2.1"' "$manifest"
             grep -Fq '许可 = "MIT"' "$manifest"
             grep -Fq '文件 = []' "$manifest"
             grep -Fq '网络 = []' "$manifest"
@@ -76,7 +76,7 @@ jobs:
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           source_list="$RUNNER_TEMP/yanxu-markdown-sources.txt"
           find src tests examples benchmarks -type f -name '*.yx' -print | sort > "$source_list"
-          test "$(wc -l < "$source_list")" -eq 11
+          test "$(wc -l < "$source_list")" -eq 19
           while IFS= read -r file; do
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
