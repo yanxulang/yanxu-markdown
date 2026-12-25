@@ -1,7 +1,7 @@
 lock_version = 2
-manifest_checksum = "3bd9418d7cf61b40888d071c3931004f96d61513b4176378aa96991e88f429d0"
-target = "aarch64-apple-darwin"
-generator = "1.1.12"
+manifest_checksum = "db76e1f624a6fcd4cbeed2dbdcd1820541f07f3f3858109e2607a06b32de2ed7"
+target = "x86_64-unknown-linux-gnu"
+generator = "1.2.1"
 
 [root_dependencies]
 "言页" = "言页@1.0.0#99332c12d990-c4335ec2dc93fb71"
@@ -16,7 +16,7 @@ source = "git:https://github.com/yanxulang/yanxu-html.git"
 revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"
 checksum = "c4335ec2dc93fb71617795c959a2a06c9b01e1c1734e0f3eee2ba141f5b07d4d"
 entry = "src/言序HTML.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.12"
 
 [package.dependencies]

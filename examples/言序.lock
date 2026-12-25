@@ -1,22 +1,22 @@
 lock_version = 2
-manifest_checksum = "d419649199daab21a680824083c25dcd0827d39eacda074bf369aea3a5085c48"
-target = "aarch64-apple-darwin"
-generator = "1.1.12"
+manifest_checksum = "a9646cdc1372c059f6d4300c0dda9346f9e727e584a54111522680fdacdfc0a4"
+target = "x86_64-unknown-linux-gnu"
+generator = "1.2.1"
 
 [root_dependencies]
-"言章" = "言章@1.0.1#a5b4b144f221-31d0b1af6e78e64c"
+"言章" = "言章@1.0.1#a5b4b144f221-2d94d369d8d72249"
 
 [root_dev_dependencies]
 
 [[package]]
-id = "言章@1.0.1#a5b4b144f221-31d0b1af6e78e64c"
+id = "言章@1.0.1#a5b4b144f221-2d94d369d8d72249"
 name = "言章"
 version = "1.0.1"
 source = "path:.."
-checksum = "31d0b1af6e78e64c825270ac0322feef0b37aedff48d7a1618b51d6d76ddb12a"
+checksum = "2d94d369d8d72249c17bdd1a1fc8038c2bd3cced19433981e86662d8cf187a98"
 entry = "src/言章.yx"
-target = "aarch64-apple-darwin"
-minimum_yanxu = ">=1.1.12"
+target = "x86_64-unknown-linux-gnu"
+minimum_yanxu = ">=1.2.1"
 
 [package.dependencies]
 "言页" = "言页@1.0.0#99332c12d990-c4335ec2dc93fb71"
@@ -32,7 +32,7 @@ source = "git:https://github.com/yanxulang/yanxu-html.git"
 revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"
 checksum = "c4335ec2dc93fb71617795c959a2a06c9b01e1c1734e0f3eee2ba141f5b07d4d"
 entry = "src/言序HTML.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.12"
 
 [package.dependencies]
