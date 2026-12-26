@@ -1,19 +1,19 @@
 lock_version = 2
-manifest_checksum = "c8be868cd7034b4f9599945b165a94f7abb75ac27b2583c87ea15b268c08e82d"
+manifest_checksum = "e117d73925da8a0469e7af78d0ac219525df44d6d4b8b1a9c763e49cf63e2a4a"
 target = "x86_64-unknown-linux-gnu"
 generator = "1.2.1"
 
 [root_dependencies]
-"言章" = "言章@1.1.0#a5b4b144f221-69e50d22218692d3"
+"言章" = "言章@1.1.1#a5b4b144f221-cb262dd76cbeaa83"
 
 [root_dev_dependencies]
 
 [[package]]
-id = "言章@1.1.0#a5b4b144f221-69e50d22218692d3"
+id = "言章@1.1.1#a5b4b144f221-cb262dd76cbeaa83"
 name = "言章"
-version = "1.1.0"
+version = "1.1.1"
 source = "path:.."
-checksum = "69e50d22218692d3d3bdb1bb2a84bc956ec800bc5ef46ab288c16cd644c99f3f"
+checksum = "cb262dd76cbeaa83762559f193a2c649eacc2a4a2c25a98fd14b27532bccb7e8"
 entry = "src/言章.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.2.1"
