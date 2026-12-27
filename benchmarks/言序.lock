@@ -4,16 +4,16 @@ target = "x86_64-unknown-linux-gnu"
 generator = "1.2.1"
 
 [root_dependencies]
-"言章" = "言章@1.1.1#a5b4b144f221-cb262dd76cbeaa83"
+"言章" = "言章@1.1.1#a5b4b144f221-166a1950e074546a"
 
 [root_dev_dependencies]
 
 [[package]]
-id = "言章@1.1.1#a5b4b144f221-cb262dd76cbeaa83"
+id = "言章@1.1.1#a5b4b144f221-166a1950e074546a"
 name = "言章"
 version = "1.1.1"
 source = "path:.."
-checksum = "cb262dd76cbeaa83762559f193a2c649eacc2a4a2c25a98fd14b27532bccb7e8"
+checksum = "166a1950e074546a51c5261862f98fa5dacddf5b06166dcf096f73178004692e"
 entry = "src/言章.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.2.1"
