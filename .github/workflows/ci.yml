@@ -20,8 +20,8 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.2.1
-      - name: 构建言序 1.2.1
+          ref: v2.0.0
+      - name: 构建言序 2.0.0
         run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
       - name: 清单、版本、权限与项目结构
         shell: sh
@@ -45,8 +45,8 @@ jobs:
 
           for manifest in 言序.toml examples/言序.toml benchmarks/言序.toml; do
             version="$(sed -n 's/^版本 = "\([^"]*\)"$/\1/p' "$manifest" | head -n 1)"
-            test "$version" = "1.1.1"
-            grep -Fq '言序 = ">=1.2.1"' "$manifest"
+            test "$version" = "2.0.0"
+            grep -Fq '言序 = ">=2.0.0"' "$manifest"
             grep -Fq '许可 = "MIT"' "$manifest"
             grep -Fq '文件 = []' "$manifest"
             grep -Fq '网络 = []' "$manifest"
@@ -58,17 +58,17 @@ jobs:
           done
 
           grep -Fq '名称 = "言章"' 言序.toml
-          grep -Fq '公 定 版本：文 为 「1.1.1」；' src/言章.yx
-          grep -Fq '言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v1.0.0", 版 = "^1.0" }' 言序.toml
-          grep -Fq '言章 = { 路径 = "..", 版 = "^1.0" }' examples/言序.toml
-          grep -Fq '言章 = { 路径 = "..", 版 = "^1.0" }' benchmarks/言序.toml
+          grep -Fq '公 定 版本：文 为 「2.0.0」；' src/言章.yx
+          grep -Fq '言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v2.0.0", 版 = "^2.0" }' 言序.toml
+          grep -Fq '言章 = { 路径 = "..", 版 = "^2.0" }' examples/言序.toml
+          grep -Fq '言章 = { 路径 = "..", 版 = "^2.0" }' benchmarks/言序.toml
           grep -Fq '引「包:言章」为 言章；' examples/渲染文章.yx
           grep -Fq '引「包:言章」为 言章；' examples/增量渲染.yx
           grep -Fq '引「包:言章」为 言章；' benchmarks/安全解析渲染性能.yx
-          grep -Fq '"言页" = "言页@1.0.0#' 言序.lock
-          grep -Fq 'revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"' 言序.lock
-          grep -Fq '"言章" = "言章@1.1.1#' examples/言序.lock
-          grep -Fq '"言章" = "言章@1.1.1#' benchmarks/言序.lock
+          grep -Fq '"言页" = "言页@2.0.0#' 言序.lock
+          grep -Fq 'revision = "2bcf5b7f2874603eb16f7079624ff775975d6783"' 言序.lock
+          grep -Fq '"言章" = "言章@2.0.0#' examples/言序.lock
+          grep -Fq '"言章" = "言章@2.0.0#' benchmarks/言序.lock
       - name: 格式、文档与机器 API
         shell: sh
         run: |
@@ -150,8 +150,8 @@ jobs:
           for report in "$RUNNER_TEMP/benchmark-source.txt" "$RUNNER_TEMP/benchmark-release.txt"; do
             test "$(wc -l < "$report")" -eq 1
             grep -Eq '^\{.*\}$' "$report"
-            for field in '轮数：50' '文章数：20' '输入字符：2518' '块节点：100' \
-              '完整字符：289450' '流式字符：289450' '流式片段：9950'; do
+            for field in '轮数：50' '文章数：20' '输入字符：2358' '块节点：100' \
+              '完整字符：279450' '流式字符：279450' '流式片段：9950'; do
               grep -Fq "$field" "$report"
             done
           done

@@ -1,39 +1,39 @@
 lock_version = 2
-manifest_checksum = "e117d73925da8a0469e7af78d0ac219525df44d6d4b8b1a9c763e49cf63e2a4a"
+manifest_checksum = "3771b4147dc6c3c8b7283c50773c420d3634f07095ec50eb735d60cced7ec0cc"
 target = "x86_64-unknown-linux-gnu"
-generator = "1.2.1"
+generator = "2.0.0"
 
 [root_dependencies]
-"言章" = "言章@1.1.1#a5b4b144f221-166a1950e074546a"
+"言章" = "言章@2.0.0#a5b4b144f221-0d1878d97fcc9efc"
 
 [root_dev_dependencies]
 
 [[package]]
-id = "言章@1.1.1#a5b4b144f221-166a1950e074546a"
+id = "言章@2.0.0#a5b4b144f221-0d1878d97fcc9efc"
 name = "言章"
-version = "1.1.1"
+version = "2.0.0"
 source = "path:.."
-checksum = "166a1950e074546a51c5261862f98fa5dacddf5b06166dcf096f73178004692e"
+checksum = "0d1878d97fcc9efc7199e25b8edd114f7b591cdc01bc784f6ca9f83059bbac6e"
 entry = "src/言章.yx"
 target = "x86_64-unknown-linux-gnu"
-minimum_yanxu = ">=1.2.1"
+minimum_yanxu = ">=2.0.0"
 
 [package.dependencies]
-"言页" = "言页@1.0.0#99332c12d990-c4335ec2dc93fb71"
+"言页" = "言页@2.0.0#99332c12d990-46b049cef787eba7"
 
 [package.exports]
 "默认" = "src/言章.yx"
 
 [[package]]
-id = "言页@1.0.0#99332c12d990-c4335ec2dc93fb71"
+id = "言页@2.0.0#99332c12d990-46b049cef787eba7"
 name = "言页"
-version = "1.0.0"
+version = "2.0.0"
 source = "git:https://github.com/yanxulang/yanxu-html.git"
-revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"
-checksum = "c4335ec2dc93fb71617795c959a2a06c9b01e1c1734e0f3eee2ba141f5b07d4d"
+revision = "2bcf5b7f2874603eb16f7079624ff775975d6783"
+checksum = "46b049cef787eba7a9cec04c23fb3a1b3dc30774fb99403ef142f0e2cce56dcc"
 entry = "src/言序HTML.yx"
 target = "x86_64-unknown-linux-gnu"
-minimum_yanxu = ">=1.1.12"
+minimum_yanxu = ">=2.0.0"
 
 [package.dependencies]
 
