@@ -66,7 +66,7 @@ jobs:
           grep -Fq '引「包:言章」为 言章；' examples/增量渲染.yx
           grep -Fq '引「包:言章」为 言章；' benchmarks/安全解析渲染性能.yx
           grep -Fq '"言页" = "言页@2.0.0#' 言序.lock
-          grep -Fq 'revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"' 言序.lock
+          grep -Fq 'revision = "2bcf5b7f2874603eb16f7079624ff775975d6783"' 言序.lock
           grep -Fq '"言章" = "言章@2.0.0#' examples/言序.lock
           grep -Fq '"言章" = "言章@2.0.0#' benchmarks/言序.lock
       - name: 格式、文档与机器 API
